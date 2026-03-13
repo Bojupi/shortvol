@@ -11,10 +11,15 @@
 </p>
 
 本项目使用HAR族模型（HAR、HARJ、SHAR、CHAR、HARQ）及RNN族模型（RNN、LSTM、GRU）预测上证50ETF已实现波动率（每季度重新训练），并通过马尔可夫状态转移机制结合波动率环境整合各模型预测结果。基于波动率预测，形成对未来方差溢价的初步判断，并结合历史方差溢价分位数形成择时信号：
+
 $$
-\mathrm{Signal}_t=\begin{cases}1, & \mathrm{if~}IV_t-RV_{pred}>Q_{0.25} \\0, & \mathrm{otherwise} & & \end{cases}
+\mathrm{Signal}_t = \begin{cases} 
+1, & \mathrm{if~}IV_t-RV_{pred}>Q_{0.25} \\ 
+0, & \mathrm{otherwise}
+\end{cases}
 $$
-其中，$Q_{0.25} = \mathrm{quantile}(IV_i - RV_{i+1}, 0.25)$为历史分位数阈值。基于该信号，卖出1手平值跨式组合（到期天数15–60天）。持有期超过10个交易日时，根据新合约重新调整头寸。
+
+其中， $Q_{0.25} = \mathrm{quantile}(IV_i - RV_{i+1}, 0.25)$ 为历史分位数阈值。基于该信号，卖出1手平值跨式组合（到期天数15–60天）。持有期超过10个交易日时，根据新合约重新调整头寸。
 <p align="center">
   <img src="docs/images/Strategy.png" alt="Strategy" width="500">
 </p>
