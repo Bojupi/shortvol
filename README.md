@@ -11,9 +11,11 @@ Typically, implied volatility is equal to or significantly higher than realized 
 </p>
 
 This project employs HAR-family models (HAR, HARJ, SHAR, CHAR, HARQ) and RNN-family models (RNN, LSTM, GRU) to forecast the realized volatility of the SSE 50 ETF (retrained quarterly), and integrates the predictions of these models using a Markov state transition mechanism that accounts for the volatility regime. T+1 variance risk premia are inferred from volatility forecasts and compared with historical quantiles to generate timing signals:
+
 $$
 \mathrm{Signal}_t=\begin{cases}1, & \mathrm{if~}IV_t-RV_{pred}>Q_{0.25} \\0, & \mathrm{otherwise} & & \end{cases}
 $$
+
 Here, $Q_{0.25} = \mathrm{quantile}(IV_i - RV_{i+1}, 0.25)$ denotes the historical quantile threshold. Based on this signal, one unit of at-the-money straddle with a maturity of 15–60 days is sold, and positions are adjusted according to new contracts if the holding period exceeds 10 trading days.
 <p align="center">
   <img src="docs/images/Strategy.png" alt="Strategy" width="500">
