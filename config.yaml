@@ -1,0 +1,86 @@
+models:
+  - name: HAR
+    api: HARBase
+    input: ["rv_1d", "rv_5d", "rv_20d"]
+    fit_kwargs:
+      target: rv_1d
+      use_target_lags: true
+    
+  - name: HARJ
+    api: HARBase
+    input: ["rv_1d", "rv_5d", "rv_20d", "jump_1d"]
+    fit_kwargs:
+      target: rv_1d
+      use_target_lags: true
+  
+  - name: CHAR
+    api: HARBase
+    input: ["rv_1d", "bv_1d", "bv_5d", "bv_20d"]
+    fit_kwargs:
+      target: rv_1d
+      use_target_lags: false
+    
+  - name: SHAR
+    api: HARBase
+    input: ["rv_1d", "rvp_1d", "rvn_1d", "rv_5d", "rv_20d"]
+    fit_kwargs:
+      target: rv_1d
+      use_target_lags: false
+    
+  - name: HARQ
+    api: HARBase
+    input: ["rv_1d", "rv_mul_rq_1d", "rv_5d", "rv_20d"]
+    fit_kwargs:
+      target: rv_1d
+      use_target_lags: true
+    
+  - name: RNN
+    api: RNN
+    input: ["rv_1d", "rv_5d", "rv_20d", "bv_1d", "bv_5d", "bv_20d", "rvp_1d", "rvn_1d", "rq_1d", "jump_1d"]
+    target: rv_1d
+    init_kwargs:
+      input_size: 10
+      hidden_size: 8
+      num_layers: 2
+      device: cuda 
+    fit_kwargs:
+      seq_len: 20
+      batch_size: 64
+      epochs: 500
+      lr: 0.0001
+      target: rv_1d
+      use_target_lags: true
+    
+  - name: LSTM
+    api: LSTM
+    input: ["rv_1d", "rv_5d", "rv_20d", "bv_1d", "bv_5d", "bv_20d", "rvp_1d", "rvn_1d", "rq_1d", "jump_1d"]
+    target: rv_1d
+    init_kwargs:
+      input_size: 10
+      hidden_size: 8
+      num_layers: 2
+      device: cuda 
+    fit_kwargs:
+      seq_len: 20
+      batch_size: 64
+      epochs: 500
+      lr: 0.0001
+      target: rv_1d
+      use_target_lags: true
+
+  - name: GRU
+    api: GRU
+    input: ["rv_1d", "rv_5d", "rv_20d", "bv_1d", "bv_5d", "bv_20d", "rvp_1d", "rvn_1d", "rq_1d", "jump_1d"]
+    target: rv_1d
+    init_kwargs:
+      input_size: 10
+      hidden_size: 8
+      num_layers: 2
+      device: cuda 
+    fit_kwargs:
+      seq_len: 20
+      batch_size: 64
+      epochs: 500
+      lr: 0.0001
+      target: rv_1d
+      use_target_lags: true
